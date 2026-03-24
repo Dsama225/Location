@@ -1,0 +1,122 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                  🚗 AIDE-MÉMOIRE VÉHICULES                       ║
+╚══════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 📋 DÉMARRAGE RAPIDE (3 ÉTAPES)                                  │
+└──────────────────────────────────────────────────────────────────┘
+
+1️⃣ NETTOYER (dans Supabase SQL Editor)
+   DELETE FROM vtc_bookings;
+   DELETE FROM shuttle_bookings;
+   DELETE FROM vehicles;
+
+2️⃣ MODIFIER (fichier MES_VEHICULES.sql)
+   - Changez la marque, modèle, année
+   - ⚠️ PLAQUE UNIQUE pour chaque véhicule !
+   - Définissez le tarif et la catégorie
+
+3️⃣ INSÉRER (dans Supabase SQL Editor)
+   - Copiez tout le contenu de MES_VEHICULES.sql
+   - Collez dans SQL Editor
+   - Cliquez "Run"
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🔧 CHAMPS IMPORTANTS                                            │
+└──────────────────────────────────────────────────────────────────┘
+
+license_plate       ⚠️ DOIT ÊTRE UNIQUE !
+is_available        = true (pour activer)
+available_for_vtc   = true (pour VTC)
+available_for_shuttle = true (pour Navette)
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🚙 TYPES DE VÉHICULES                                           │
+└──────────────────────────────────────────────────────────────────┘
+
+sedan    → Berline      → VTC uniquement
+suv      → SUV          → VTC + Navette Premium
+van      → Van          → VTC + Navette Basic/Premium
+minibus  → Minibus      → Navette uniquement
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 💰 TARIFS RECOMMANDÉS (FCFA/heure)                              │
+└──────────────────────────────────────────────────────────────────┘
+
+Économique  :  10 000 - 15 000
+Standard    :  15 000 - 20 000
+Confort     :  20 000 - 25 000
+Luxe        :  25 000 - 35 000
+Premium     :  35 000+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🎨 COULEURS (code hexadécimal)                                  │
+└──────────────────────────────────────────────────────────────────┘
+
+#FFFFFF  → Blanc
+#000000  → Noir
+#2C3E50  → Gris foncé
+#95A5A6  → Gris clair
+
+┌──────────────────────────────────────────────────────────────────┐
+│ ✅ VÉRIFIER APRÈS INSERTION                                     │
+└──────────────────────────────────────────────────────────────────┘
+
+Dans Supabase :
+  SELECT COUNT(*) FROM vehicles;
+
+Dans l'app mobile :
+  npm run dev
+  → Onglet Location (VTC)
+  → Onglet Shuttle (Navette)
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 🆘 REQUÊTES UTILES                                              │
+└──────────────────────────────────────────────────────────────────┘
+
+-- Voir tous les véhicules
+SELECT * FROM vehicles;
+
+-- Désactiver un véhicule
+UPDATE vehicles SET is_available = false 
+WHERE license_plate = 'AB-1234-CI';
+
+-- Activer pour VTC
+UPDATE vehicles SET available_for_vtc = true 
+WHERE license_plate = 'AB-1234-CI';
+
+-- Modifier le tarif
+UPDATE vehicles SET hourly_rate = 18000 
+WHERE license_plate = 'AB-1234-CI';
+
+-- Ajouter une photo
+UPDATE vehicles SET photo_url = 'https://...' 
+WHERE license_plate = 'AB-1234-CI';
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION                                                │
+└──────────────────────────────────────────────────────────────────┘
+
+🚀 Démarrage rapide    : DEMARRAGE_RAPIDE_VEHICULES.md
+✏️ Fichier à modifier  : MES_VEHICULES.sql
+📖 Guide complet       : INSERER_VRAIS_VEHICULES.md
+📋 Résumé              : RESUME_CONFIGURATION_VEHICULES.md
+
+┌──────────────────────────────────────────────────────────────────┐
+│ ⚡ EXEMPLE EXPRESS                                              │
+└──────────────────────────────────────────────────────────────────┘
+
+INSERT INTO vehicles (
+  make, model, year, license_plate, capacity, vehicle_type, color,
+  hourly_rate, category, description,
+  available_for_vtc, available_for_shuttle, is_available
+) VALUES (
+  'Toyota', 'Camry', 2023, 'TC-001-CI', 5, 'sedan', '#FFFFFF',
+  16000, 'confort', 'Berline confortable',
+  true, false, true
+);
+
+╔══════════════════════════════════════════════════════════════════╗
+║  👉 Commencez par : DEMARRAGE_RAPIDE_VEHICULES.md              ║
+╚══════════════════════════════════════════════════════════════════╝
+
